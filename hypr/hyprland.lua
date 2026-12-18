@@ -83,6 +83,7 @@ hl.config({
 	master = {
 		mfact = 0.5,
 		new_status = "slave",
+		orientation = "left",
 	},
 
 	misc = {
@@ -114,8 +115,8 @@ hl.config({
 		insert_after_current = false,
 
 		groupbar = {
-			font_size = 0,
-			height = 0,
+			font_size = 2,
+			height = 1,
 			indicator_height = 5,
 			round_only_edges = false,
 			rounding = 2,
@@ -206,10 +207,15 @@ hl.bind(super .. " + R", hl.dsp.exec_cmd(runner))
 hl.bind(super .. " + Period", hl.dsp.exec_cmd(emoji))
 hl.bind("XF86Calculator", hl.dsp.exec_cmd(calc))
 hl.bind(super .. " + E", hl.dsp.exec_cmd(fileManager))
+
+hl.bind(super .. " + SHIFT + V", hl.dsp.layout("orientationcycle left top"))
 hl.bind(super .. " + G", hl.dsp.window.float({ action = "toggle" }))
 
 hl.bind(super .. " + SHIFT + E", hl.dsp.exec_cmd("pkill waybar; waybar & pkill wbg"))
 hl.bind(super .. " + C", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle-invert.sh"))
+
+hl.bind(super .. " + X", hl.dsp.exec_cmd("wayscriber --daemon"))
+hl.bind(super .. " + X", hl.dsp.exec_cmd("wayscriber --daemon-toggle"))
 
 -- Screenshot
 hl.bind(super .. " + S", hl.dsp.exec_cmd("flameshot gui"))
@@ -275,10 +281,10 @@ hl.bind(super .. " + SHIFT + K", hl.dsp.window.move({ direction = "up", group_aw
 hl.bind(super .. " + SHIFT + J", hl.dsp.window.move({ direction = "down", group_aware = true }))
 
 -- Resize window with arrows
-hl.bind(super .. " + left", hl.dsp.window.resize({ x = -50, y = 0 }))
-hl.bind(super .. " + right", hl.dsp.window.resize({ x = 50, y = 0 }))
-hl.bind(super .. " + up", hl.dsp.window.resize({ x = 0, y = -50 }))
-hl.bind(super .. " + down", hl.dsp.window.resize({ x = 0, y = 50 }))
+hl.bind(super .. " + left", hl.dsp.window.resize({ x = -50, y = 0, relative = true }))
+hl.bind(super .. " + right", hl.dsp.window.resize({ x = 50, y = 0, relative = true }))
+hl.bind(super .. " + up", hl.dsp.window.resize({ x = 0, y = -50, relative = true }))
+hl.bind(super .. " + down", hl.dsp.window.resize({ x = 0, y = 50, relative = true }))
 
 -- Group Keybinds
 hl.bind(super .. " + W", hl.dsp.group.toggle())
